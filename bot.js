@@ -1,4 +1,4 @@
-jconst {Client,LocalAuth}=require('whatsapp-web.js');
+const {Client,LocalAuth}=require('whatsapp-web.js');
 const q=require('qrcode-terminal'),fs=require('fs');
 let db={};try{db=JSON.parse(fs.readFileSync('db.json'))}catch(e){}
 const save=()=>fs.writeFileSync('db.json',JSON.stringify(db));
