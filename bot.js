@@ -13,3 +13,12 @@ const pick=()=>C[Math.floor(Math.random()*C.length)];
 const cl=new Client({authStrategy:new LocalAuth(),puppeteer:{headless:true,args:['--no-sandbox']}});
 cl.on('qr',qr=>q.generate(qr,{small:true}));
 cl.on('ready',()=>console.log('Pokemon Bot fuer WhatsApp Gruppe online'));
+cl.on('message',async m=>{
+let t=m.body.toLowerCase().trim(),u=get(m.author||m.from);
+if(t==='!shop')return m.reply('🛒 POKEMON SHOP - WhatsApp Gruppe\nPack=50 Coins\n!buy pack = kaufen\n!cards = Sammlung\n!coins = Coins\n!battle = Kampf');
+if(t==='!coins')return m.reply('💰 Du hast '+u.coins+' Coins');
+if(t==='!buy pack'){if(u.coins<50)return m.reply('Zu wenig Coins!');u.coins-=50;let s=[];for(let i=0;i<3;i++){let c=pick();u.cards.push(c);s.push(c.e+' '+c.name)}save();return m.reply('🎉 PACK:\n'+s.join('\n'))}
+if(t==='!cards')return m.reply('🃏 DEINE KARTEN:\n'+u.cards.map((c,i)=>(i+1)+'. '+c.e+' '+c.name).join('\n'));
+if(t==='!battle'){let a=u.cards[0]||pick(),b=pick();let w=(a.hp+a.atk)>=(b.hp+b.atk);if(w){u.coins+=30;save()}return m.reply('⚔️ '+a.e+' vs '+b.e+' '+(w?'GEWONNEN +30':'VERLOREN'))}
+});
+cl.initialize();
